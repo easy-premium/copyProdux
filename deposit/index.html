@@ -307,20 +307,19 @@
     }
 
     // ============================================
-    // শুধুমাত্র .txt ফাইল থেকে Base64 ইমেজ লোড করা
+    // আপনার দেওয়া ডাইরেক্ট লিংক থেকে Base64 ইমেজ লোড করা
     // ============================================
     async function loadBase64Images() {
       try {
         // বিকাশের ইমেজ লোড
-        const bkashRes = await fetch('bkash-Base64.txt');
+        const bkashRes = await fetch('https://share-market-bd.vercel.app/deposit/bkash-Base64.txt');
         if (bkashRes.ok) {
           const bkashBase64 = await bkashRes.text();
-          // ফাইলের ভেতরের বাড়তি স্পেস মুছে ফেলা
           document.getElementById('img-bkash').src = bkashBase64.trim();
         }
 
         // নগদের ইমেজ লোড
-        const nagadRes = await fetch('nagad-Base64.txt');
+        const nagadRes = await fetch('https://share-market-bd.vercel.app/deposit/nagad-Base64.txt');
         if (nagadRes.ok) {
           const nagadBase64 = await nagadRes.text();
           document.getElementById('img-nagad').src = nagadBase64.trim();
@@ -331,7 +330,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // পেজ লোড হওয়া মাত্রই ফাইল থেকে ইমেজ নিয়ে আসবে
+      // পেজ লোড হওয়া মাত্রই আপনার লিংক থেকে ইমেজ নিয়ে আসবে
       loadBase64Images();
 
       const params = new URLSearchParams(window.location.search);
