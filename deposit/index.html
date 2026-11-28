@@ -46,53 +46,6 @@
     /* PAGE CONTENT */
     .page-content { padding: 20px 16px 40px; }
 
-    /* METHOD SELECTOR */
-    .method-selector {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .method-btn {
-      flex: 1;
-      background: #fff;
-      border: 2px solid #e0e0e0;
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .method-btn.active {
-      border-color: var(--main-color);
-      background: #fff;
-      box-shadow: 0 4px 12px rgba(2, 200, 211, 0.2);
-    }
-
-    /* ইমেজের স্টাইল */
-    .method-btn img {
-      height: 45px;
-      width: 100%;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .method-btn span {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--color-text-muted);
-    }
-    
-    .method-btn.active span {
-      color: var(--main-color);
-    }
-
     /* FORM CARD */
     .form-card {
       background: #fff;
@@ -125,6 +78,53 @@
       display: block;
       margin-bottom: 4px;
       font-size: 14px;
+    }
+
+    /* METHOD SELECTOR (Scroll Screenshot Design) */
+    .method-selector {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .method-btn {
+      flex: 1;
+      background: #fff;
+      border: 2px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .method-btn.active {
+      border-color: var(--main-color);
+      background: rgba(2, 200, 211, 0.05);
+      box-shadow: 0 4px 12px rgba(2, 200, 211, 0.2);
+    }
+
+    /* ইমেজের স্টাইল */
+    .method-btn img {
+      height: 45px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .method-btn span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+    
+    .method-btn.active span {
+      color: var(--main-color);
     }
 
     .input-group {
@@ -192,42 +192,43 @@
 
     <!-- PAGE -->
     <div class="page-content">
-      
-      <!-- METHOD SELECTOR -->
-      <div class="method-selector">
-        <div class="method-btn active" id="btn-bkash" onclick="selectMethod('bkash')">
-          <img id="img-bkash" alt="bKash">
-          <span>বিকাশ</span>
-        </div>
-        <div class="method-btn" id="btn-nagad" onclick="selectMethod('nagad')">
-          <img id="img-nagad" alt="Nagad">
-          <span>নগদ</span>
-        </div>
-      </div>
-
       <!-- FORM CARD -->
       <div class="form-card">
-        <div class="form-title" id="formTitle">বিকাশে টাকা অ্যাড করুন</div>
+        <div class="form-title" id="formTitle">নগদে টাকা অ্যাড করুন</div>
         
+        <!-- INFO BOX -->
         <div class="info-box" id="infoBox">
           <strong>কীভাবে টাকা অ্যাড করবেন?</strong>
           ১. নিচে আপনার কাঙ্ক্ষিত টাকার পরিমাণ লিখুন। <br>
           ২. এরপর "সেন্ড মানি করুন" বাটনে ক্লিক করুন। <br>
-          ৩. একটি পেজে নিয়ে যাওয়া হবে, সেখানে বিকাশের নাম্বার ও ডিটেইলস দেওয়া থাকবে। <br>
+          ৩. একটি পেজে নিয়ে যাওয়া হবে, সেখানে নগদের নাম্বার ও ডিটেইলস দেওয়া থাকবে। <br>
           ৪. সঠিকভাবে টাকা পাঠিয়ে সেখানে ফর্মটি পূরণ করুন।
         </div>
 
+        <!-- METHOD SELECTOR (লোগো নিচে চলে এসেছে) -->
+        <div class="method-selector">
+          <div class="method-btn" id="btn-bkash" onclick="selectMethod('bkash')">
+            <img id="img-bkash" alt="bKash">
+            <span>বিকাশ</span>
+          </div>
+          <div class="method-btn active" id="btn-nagad" onclick="selectMethod('nagad')">
+            <img id="img-nagad" alt="Nagad">
+            <span>নগদ</span>
+          </div>
+        </div>
+
+        <!-- AMOUNT INPUT -->
         <div class="input-group">
           <label>টাকার পরিমাণ (৳)</label>
           <input type="number" id="amountInput" placeholder="যেমন: ৫০০" min="10">
         </div>
 
+        <!-- SUBMIT BUTTON -->
         <button class="submit-btn" onclick="generateLink()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           সেন্ড মানি করুন
         </button>
       </div>
-
     </div>
 
     <!-- TOAST -->
@@ -235,7 +236,8 @@
   </div>
 
   <script>
-    let currentMethod = 'bkash'; // ডিফল্ট: বিকাশ
+    // স্ক্রিনশট অনুযায়ী ডিফল্টভাবে 'নগদ' সিলেক্ট করা আছে
+    let currentMethod = 'nagad'; 
     let currentUserMobile = null;
 
     function showToast(msg) {
