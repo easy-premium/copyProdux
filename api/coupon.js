@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    // ডাটাবেজ ১ (ইউজার ডেটা)
+    // ডা
     const dbUrl = process.env.FIREBASE_DB_URL.replace(/\/$/, '');
     const dbSecret = process.env.FIREBASE_DB_SECRET;
 
