@@ -1,1 +1,325 @@
-tyuyuyu
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3932">
+  <title>ডিপোজিট - Share Market BD</title>
+  <link rel="icon" href="https://img.icons8.com/ios-filled/100/02c8d3/financial-growth-analysis.png" type="image/png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+    :root {
+      --main-color: #02c8d3;
+      --color-primary: #000000;
+      --color-primary-dark: #000000;
+      --color-text: #000000;
+      --color-text-muted: #666;
+      --page-surface-bg: linear-gradient(180deg, #F2F0EB 0%, #F2F0EB 100%), #F2F0EB;
+      --gradient-card: var(--main-color);
+      font-size: 17.0667px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Noto Sans Bengali', Arial, sans-serif; background: #000000; color: var(--color-text); min-height: 100vh; }
+    body { display: flex; justify-content: center; }
+    button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+
+    .layout {
+      width: 100%;
+      max-width: 400px;
+      min-height: 100vh;
+      background: var(--page-surface-bg);
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* NAVBAR */
+    .app-nav { position: sticky; top: 0; z-index: 50; }
+    .app-nav__bar { background: #000000; color: #fff; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+    .app-nav__back { background: none; color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; transition: 0.2s; }
+    .app-nav__back:hover { background: rgba(255,255,255,0.1); }
+    .app-nav__title { font-size: 17px; font-weight: 600; flex: 1; text-align: center; }
+    .app-nav__spacer { width: 32px; }
+
+    /* PAGE CONTENT */
+    .page-content { padding: 20px 16px 40px; }
+
+    /* METHOD SELECTOR */
+    .method-selector {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .method-btn {
+      flex: 1;
+      background: #fff;
+      border: 2px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .method-btn.active {
+      border-color: var(--main-color);
+      background: rgba(2, 200, 211, 0.05);
+      box-shadow: 0 4px 12px rgba(2, 200, 211, 0.2);
+    }
+
+    /* লোগো ফিক্স করার জন্য ইমেজ স্টাইল */
+    .method-btn img {
+      height: 45px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .method-btn span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+    
+    .method-btn.active span {
+      color: var(--main-color);
+    }
+
+    /* FORM CARD */
+    .form-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0f0f0;
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .info-box {
+      background: #F8F9FA;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--color-text);
+      border-left: 4px solid var(--main-color);
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--color-text);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      font-weight: 600;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--main-color);
+    }
+
+    .submit-btn {
+      background: var(--gradient-card);
+      color: #fff;
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(2, 200, 211, 0.4);
+      transition: all 0.2s;
+      margin-top: 24px;
+    }
+
+    .submit-btn:active { transform: scale(0.97); }
+
+    /* TOAST */
+    .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); background: var(--main-color); color: #fff; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 600; z-index: 9999; transition: all 0.3s; max-width: 85vw; text-align: center; opacity: 0; pointer-events: none; box-shadow: 0 8px 24px rgba(2, 200, 211, 0.4); }
+    .toast--show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- NAVBAR -->
+    <div class="app-nav">
+      <div class="app-nav__bar">
+        <button class="app-nav__back" onclick="goBack()">‹</button>
+        <div class="app-nav__title">ডিপোজিট</div>
+        <div class="app-nav__spacer"></div>
+      </div>
+    </div>
+
+    <!-- PAGE -->
+    <div class="page-content">
+      
+      <!-- METHOD SELECTOR -->
+      <div class="method-selector">
+        <div class="method-btn active" id="btn-bkash" onclick="selectMethod('bkash')">
+          <!-- বিকাশের অরিজিনাল লোগো -->
+          <img src="https://freelogopng.com/images/all_img/1656234745bkash-logo-png.png" alt="bKash" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/8/8f/BKash_Logo.svg/512px-BKash_Logo.svg.png'">
+          <span>বিকাশ</span>
+        </div>
+        <div class="method-btn" id="btn-nagad" onclick="selectMethod('nagad')">
+          <!-- নগদের অরিজিনাল লোগো -->
+          <img src="https://freelogopng.com/images/all_img/1675173328Nagad-Logo.png" alt="Nagad" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/1/1a/Nagad_Logo.svg/512px-Nagad_Logo.svg.png'">
+          <span>নগদ</span>
+        </div>
+      </div>
+
+      <!-- FORM CARD -->
+      <div class="form-card">
+        <div class="form-title" id="formTitle">বিকাশে টাকা অ্যাড করুন</div>
+        
+        <div class="info-box" id="infoBox">
+          <strong>কীভাবে টাকা অ্যাড করবেন?</strong>
+          ১. নিচে আপনার কাঙ্ক্ষিত টাকার পরিমাণ লিখুন। <br>
+          ২. এরপর "সেন্ড মানি করুন" বাটনে ক্লিক করুন। <br>
+          ৩. একটি পেজে নিয়ে যাওয়া হবে, সেখানে বিকাশের নাম্বার ও ডিটেইলস দেওয়া থাকবে। <br>
+          ৪. সঠিকভাবে টাকা পাঠিয়ে সেখানে ফর্মটি পূরণ করুন।
+        </div>
+
+        <div class="input-group">
+          <label>টাকার পরিমাণ (৳)</label>
+          <input type="number" id="amountInput" placeholder="যেমন: ৫০০" min="10">
+        </div>
+
+        <button class="submit-btn" onclick="generateLink()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          সেন্ড মানি করুন
+        </button>
+      </div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    let currentMethod = 'bkash'; // ডিফল্ট: বিকাশ
+    let currentUserMobile = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('toast--show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('toast--show'), 3000);
+    }
+
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '/';
+      }
+    }
+
+    // মেথড সিলেক্ট করা (বিকাশ বা নগদ)
+    function selectMethod(method) {
+      currentMethod = method;
+      
+      // UI আপডেট
+      document.getElementById('btn-bkash').classList.remove('active');
+      document.getElementById('btn-nagad').classList.remove('active');
+      
+      document.getElementById('btn-' + method).classList.add('active');
+      
+      // টাইটেল এবং ইনফো বক্স আপডেট
+      const title = method === 'bkash' ? 'বিকাশে টাকা অ্যাড করুন' : 'নগদে টাকা অ্যাড করুন';
+      document.getElementById('formTitle').textContent = title;
+      
+      const infoBox = document.getElementById('infoBox');
+      if (method === 'bkash') {
+        infoBox.innerHTML = `
+          <strong>কীভাবে টাকা অ্যাড করবেন?</strong>
+          ১. নিচে আপনার কাঙ্ক্ষিত টাকার পরিমাণ লিখুন। <br>
+          ২. এরপর "সেন্ড মানি করুন" বাটনে ক্লিক করুন। <br>
+          ৩. একটি পেজে নিয়ে যাওয়া হবে, সেখানে বিকাশের নাম্বার ও ডিটেইলস দেওয়া থাকবে। <br>
+          ৪. সঠিকভাবে টাকা পাঠিয়ে সেখানে ফর্মটি পূরণ করুন।
+        `;
+      } else {
+        infoBox.innerHTML = `
+          <strong>কীভাবে টাকা অ্যাড করবেন?</strong>
+          ১. নিচে আপনার কাঙ্ক্ষিত টাকার পরিমাণ লিখুন। <br>
+          ২. এরপর "সেন্ড মানি করুন" বাটনে ক্লিক করুন। <br>
+          ৩. একটি পেজে নিয়ে যাওয়া হবে, সেখানে নগদের নাম্বার ও ডিটেইলস দেওয়া থাকবে। <br>
+          ৪. সঠিকভাবে টাকা পাঠিয়ে সেখানে ফর্মটি পূরণ করুন।
+        `;
+      }
+    }
+
+    // লিংক জেনারেট করা
+    function generateLink() {
+      const amount = document.getElementById('amountInput').value.trim();
+
+      if (!amount || isNaN(amount) || Number(amount) < 10) {
+        showToast('অনুগ্রহ করে কমপক্ষে ১০ টাকা লিখুন');
+        return;
+      }
+
+      if (!currentUserMobile) {
+        showToast('ইউজার পাওয়া যায়নি। আবার লগইন করুন।');
+        return;
+      }
+
+      // লিংক তৈরি করা
+      let baseUrl = `https://share-market-bd.vercel.app/${currentMethod}-add-mony`;
+      let fullUrl = `${baseUrl}?taka=${amount}&user=${currentUserMobile}`;
+
+      // রিডাইরেক্ট করা
+      window.location.href = fullUrl;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      currentUserMobile = params.get('user');
+
+      if (!currentUserMobile) {
+        showToast('ইউজার পাওয়া যায়নি');
+        document.querySelector('.submit-btn').disabled = true;
+      }
+    });
+  </script>
+</body>
+</html>
