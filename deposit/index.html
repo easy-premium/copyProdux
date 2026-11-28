@@ -63,28 +63,11 @@
       text-align: center;
     }
 
-    .info-box {
-      background: #F8F9FA;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
-      font-size: 13px;
-      line-height: 1.8;
-      color: var(--color-text);
-      border-left: 4px solid var(--main-color);
-    }
-
-    .info-box strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 14px;
-    }
-
-    /* METHOD SELECTOR (Scroll Screenshot Design) */
+    /* METHOD SELECTOR */
     .method-selector {
       display: flex;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .method-btn {
@@ -108,7 +91,6 @@
       box-shadow: 0 4px 12px rgba(2, 200, 211, 0.2);
     }
 
-    /* ইমেজের স্টাইল */
     .method-btn img {
       height: 45px;
       width: 100%;
@@ -127,6 +109,7 @@
       color: var(--main-color);
     }
 
+    /* AMOUNT INPUT */
     .input-group {
       margin-bottom: 16px;
     }
@@ -155,6 +138,25 @@
       border-color: var(--main-color);
     }
 
+    /* INFO BOX - বর্ডার লাইন রিমুভ করা হয়েছে */
+    .info-box {
+      background: #F8F9FA;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--color-text);
+      /* border-left: 4px solid var(--main-color);  <-- এই লাইনটি রিমুভ করা হয়েছে */
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* SUBMIT BUTTON */
     .submit-btn {
       background: var(--gradient-card);
       color: #fff;
@@ -169,7 +171,6 @@
       gap: 8px;
       box-shadow: 0 6px 20px rgba(2, 200, 211, 0.4);
       transition: all 0.2s;
-      margin-top: 24px;
     }
 
     .submit-btn:active { transform: scale(0.97); }
@@ -196,16 +197,7 @@
       <div class="form-card">
         <div class="form-title" id="formTitle">নগদে টাকা অ্যাড করুন</div>
         
-        <!-- INFO BOX -->
-        <div class="info-box" id="infoBox">
-          <strong>কীভাবে টাকা অ্যাড করবেন?</strong>
-          ১. নিচে আপনার কাঙ্ক্ষিত টাকার পরিমাণ লিখুন। <br>
-          ২. এরপর "সেন্ড মানি করুন" বাটনে ক্লিক করুন। <br>
-          ৩. একটি পেজে নিয়ে যাওয়া হবে, সেখানে নগদের নাম্বার ও ডিটেইলস দেওয়া থাকবে। <br>
-          ৪. সঠিকভাবে টাকা পাঠিয়ে সেখানে ফর্মটি পূরণ করুন।
-        </div>
-
-        <!-- METHOD SELECTOR (লোগো নিচে চলে এসেছে) -->
+        <!-- METHOD SELECTOR -->
         <div class="method-selector">
           <div class="method-btn" id="btn-bkash" onclick="selectMethod('bkash')">
             <img id="img-bkash" alt="bKash">
@@ -221,6 +213,15 @@
         <div class="input-group">
           <label>টাকার পরিমাণ (৳)</label>
           <input type="number" id="amountInput" placeholder="যেমন: ৫০০" min="10">
+        </div>
+
+        <!-- INFO BOX -->
+        <div class="info-box" id="infoBox">
+          <strong>কীভাবে টাকা অ্যাড করবেন?</strong>
+          ১. নিচে আপনার কাঙ্ক্ষিত টাকার পরিমাণ লিখুন। <br>
+          ২. এরপর "সেন্ড মানি করুন" বাটনে ক্লিক করুন। <br>
+          ৩. একটি পেজে নিয়ে যাওয়া হবে, সেখানে নগদের নাম্বার ও ডিটেইলস দেওয়া থাকবে। <br>
+          ৪. সঠিকভাবে টাকা পাঠিয়ে সেখানে ফর্মটি পূরণ করুন।
         </div>
 
         <!-- SUBMIT BUTTON -->
@@ -332,7 +333,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // পেজ লোড হওয়া মাত্রই আপনার লিংক থেকে ইমেজ নিয়ে আসবে
       loadBase64Images();
 
       const params = new URLSearchParams(window.location.search);
