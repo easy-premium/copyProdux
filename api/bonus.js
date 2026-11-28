@@ -9,8 +9,38 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
+  // ১নং ডাটাবেজ (ইউজারের ব্যালেন্স ও বোনাসের পরিমাণ)
   const dbUrl = process.env.FIREBASE_DB_URL.replace(/\/$/, '');
   const dbSecret = process.env.FIREBASE_DB_SECRET;
+
+  // ২নং ডাটাবেজ (লাইভ তারিখ এর জন্য)
+  const dbUrl2 = process.env.FIREBASE_DB_URL2 ? process.env.FIREBASE_DB_URL2.replace(/\/$/, '') : null;
+  const dbSecret2 = process.env.FIREBASE_DB_SECRET2 || null;
+
+  // ==========================================
+  // ফাংশন: Database 2 থেকে আজকের তারিখ বের করা
+  // ==========================================
+  async function getDatabaseDate() {
+    if (!dbUrl2 || !dbSecret2) {
+      console.warn("Database 2 credentials missing. Falling back to server time.");
+      return new Date().toISOString().split('T')[0];
+    }
+
+    try {
+      const resDate = await fetch(`${dbUrl2}/today-live-munit.json?auth=${dbSecret2}`);
+      const dateStr = await resDate.json();
+
+      if (dateStr && typeof dateStr === 'string') {
+        // "2026-25-11 18:28" ফরম্যাট থেকে শুধু "2026-25-11" অংশটুকু নেওয়া
+        const parts = dateStr.split(' ')[0]; 
+        return parts; // এটা রিটার্ন করবে: "2026-25-11"
+      }
+      return new Date().toISOString().split('T')[0];
+    } catch (error) {
+      console.error("Error fetching date from DB2:", error);
+      return new Date().toISOString().split('T')[0]; // ফেইল করলে সার্ভার টাইম
+    }
+  }
 
   // ==========================================
   // ১. GET রিকোয়েস্ট: শুধু বোনাসের পরিমাণ চেক করা
@@ -41,9 +71,11 @@ export default async function handler(req, res) {
     if (!mobile) return res.status(400).json({ error: 'Mobile number required' });
 
     try {
-      const [bonusRes, userRes] = await Promise.all([
+      // বোনাস পরিমাণ, ইউজার ডেটা এবং Database 2 থেকে আজকের তারিখ একসাথে আনা
+      const [bonusRes, userRes, dbTodayDate] = await Promise.all([
         fetch(`${dbUrl}/daily-bonus.json?auth=${dbSecret}`),
-        fetch(`${dbUrl}/user/${mobile}.json?auth=${dbSecret}`)
+        fetch(`${dbUrl}/user/${mobile}.json?auth=${dbSecret}`),
+        getDatabaseDate() // Database 2 থেকে তারিখ নিয়ে আসছে
       ]);
 
       const bonusData = await bonusRes.json();
@@ -58,10 +90,8 @@ export default async function handler(req, res) {
          BONUS_AMOUNT = Number(bonusData);
       }
 
-      const today = new Date().toISOString().split('T')[0];
-
-      // চেক করা আজ বোনাস নেওয়া হয়েছে কিনা
-      if (userData['last-bonus-date'] === today) {
+      // চেক করা আজ বোনাস নেওয়া হয়েছে কিনা (Database 2 এর তারিখ দিয়ে)
+      if (userData['last-bonus-date'] === dbTodayDate) {
         return res.status(400).json({ error: 'আপনি আজকের বোনাস ইতিমধ্যে গ্রহণ করেছেন। আগামীকাল আবার চেষ্টা করুন।' });
       }
 
@@ -70,10 +100,10 @@ export default async function handler(req, res) {
       const timeNow = new Date().toISOString();
       const trxId = 'BONUS_' + Date.now();
 
-      // ডাটাবেজে আপডেট
+      // ডাটাবেজে আপডেট (Database 2 এর তারিখটি সেভ করা হচ্ছে)
       const updates = {
         'acount-balance': newBalance,
-        'last-bonus-date': today,
+        'last-bonus-date': dbTodayDate, 
         [`amount-history/${trxId}`]: {
           amount: BONUS_AMOUNT,
           info: 'Daily Login Bonus',
