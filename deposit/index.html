@@ -74,12 +74,13 @@
       box-shadow: 0 4px 12px rgba(2, 200, 211, 0.2);
     }
 
-    /* লোগো ফিক্স করার জন্য ইমেজ স্টাইল */
+    /* ইমেজের স্টাইল */
     .method-btn img {
       height: 45px;
       width: 100%;
       object-fit: contain;
       border-radius: 8px;
+      display: block;
     }
 
     .method-btn span {
@@ -195,13 +196,11 @@
       <!-- METHOD SELECTOR -->
       <div class="method-selector">
         <div class="method-btn active" id="btn-bkash" onclick="selectMethod('bkash')">
-          <!-- বিকাশের অরিজিনাল লোগো -->
-          <img src="https://freelogopng.com/images/all_img/1656234745bkash-logo-png.png" alt="bKash" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/8/8f/BKash_Logo.svg/512px-BKash_Logo.svg.png'">
+          <img id="img-bkash" alt="bKash">
           <span>বিকাশ</span>
         </div>
         <div class="method-btn" id="btn-nagad" onclick="selectMethod('nagad')">
-          <!-- নগদের অরিজিনাল লোগো -->
-          <img src="https://freelogopng.com/images/all_img/1675173328Nagad-Logo.png" alt="Nagad" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/1/1a/Nagad_Logo.svg/512px-Nagad_Logo.svg.png'">
+          <img id="img-nagad" alt="Nagad">
           <span>নগদ</span>
         </div>
       </div>
@@ -255,17 +254,15 @@
       }
     }
 
-    // মেথড সিলেক্ট করা (বিকাশ বা নগদ)
+    // মেথড সিলেক্ট করা
     function selectMethod(method) {
       currentMethod = method;
       
-      // UI আপডেট
       document.getElementById('btn-bkash').classList.remove('active');
       document.getElementById('btn-nagad').classList.remove('active');
       
       document.getElementById('btn-' + method).classList.add('active');
       
-      // টাইটেল এবং ইনফো বক্স আপডেট
       const title = method === 'bkash' ? 'বিকাশে টাকা অ্যাড করুন' : 'নগদে টাকা অ্যাড করুন';
       document.getElementById('formTitle').textContent = title;
       
@@ -303,15 +300,40 @@
         return;
       }
 
-      // লিংক তৈরি করা
       let baseUrl = `https://share-market-bd.vercel.app/${currentMethod}-add-mony`;
       let fullUrl = `${baseUrl}?taka=${amount}&user=${currentUserMobile}`;
 
-      // রিডাইরেক্ট করা
       window.location.href = fullUrl;
     }
 
+    // ============================================
+    // শুধুমাত্র .txt ফাইল থেকে Base64 ইমেজ লোড করা
+    // ============================================
+    async function loadBase64Images() {
+      try {
+        // বিকাশের ইমেজ লোড
+        const bkashRes = await fetch('bkash-Base64.txt');
+        if (bkashRes.ok) {
+          const bkashBase64 = await bkashRes.text();
+          // ফাইলের ভেতরের বাড়তি স্পেস মুছে ফেলা
+          document.getElementById('img-bkash').src = bkashBase64.trim();
+        }
+
+        // নগদের ইমেজ লোড
+        const nagadRes = await fetch('nagad-Base64.txt');
+        if (nagadRes.ok) {
+          const nagadBase64 = await nagadRes.text();
+          document.getElementById('img-nagad').src = nagadBase64.trim();
+        }
+      } catch (error) {
+        console.error("লোগো লোড করতে সমস্যা হয়েছে:", error);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      // পেজ লোড হওয়া মাত্রই ফাইল থেকে ইমেজ নিয়ে আসবে
+      loadBase64Images();
+
       const params = new URLSearchParams(window.location.search);
       currentUserMobile = params.get('user');
 
