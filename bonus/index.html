@@ -123,7 +123,25 @@
     .claim-btn:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; color: #666; }
 
     /* LOADING & TOAST */
-    .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); background: rgba(30, 57, 50, 0.95); color: #fff; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 600; z-index: 9999; transition: all 0.3s; max-width: 85vw; text-align: center; opacity: 0; pointer-events: none; }
+    .toast { 
+      position: fixed; 
+      top: 50%; 
+      left: 50%; 
+      transform: translate(-50%, -50%) scale(0.9); 
+      background: var(--main-color); /* এখানে কালার পরিবর্তন করা হয়েছে */
+      color: #ffffff; /* টেক্সট কালার সাদা করা হয়েছে */
+      padding: 16px 24px; 
+      border-radius: 12px; 
+      font-size: 15px; 
+      font-weight: 600; 
+      z-index: 9999; 
+      transition: all 0.3s; 
+      max-width: 85vw; 
+      text-align: center; 
+      opacity: 0; 
+      pointer-events: none; 
+      box-shadow: 0 8px 24px rgba(2, 200, 211, 0.4);
+    }
     .toast--show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
     .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
@@ -235,11 +253,10 @@
         const data = await res.json();
 
         if (data.success) {
-          // সাকসেস মেসেজ দেখাবে
           showToast('সফলভাবে বোনাস গ্রহণ করা হয়েছে!');
           btnText.textContent = 'বোনাস গ্রহণ সম্পন্ন';
           
-          // কোনো ওয়েট না করেই সরাসরি লেনদেনের হিস্টোরি পেজে রিডাইরেক্ট করবে
+          // সরাসরি লেনদেনের হিস্টোরি পেজে রিডাইরেক্ট করবে
           window.location.href = `https://share-market-bd.vercel.app/add-mony-history?user=${currentUserMobile}`;
           
         } else {
@@ -278,7 +295,7 @@
             btn.disabled = true;
             btnText.textContent = 'আজকের বোনাস নেওয়া হয়েছে';
             
-            showToast('আপনি ইতিমধ্যে আজকের বোনাস গ্রহণ করেছেন!');
+            showToast('আপনি ইতিমধ্যে আজকের বোনাস গ্রহণ করেছেন! আগামীকাল আবার চেষ্টা করুন।');
             
             setTimeout(() => {
               window.location.href = '/';
