@@ -790,25 +790,92 @@ function loadImageInto(imgEl, url, label){
   });
 }
 
-const BANNER_SRC = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280">' +
-    '<defs>' +
-      '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0" stop-color="#02c8d3"/><stop offset="0.55" stop-color="#02c8d3"/><stop offset="1" stop-color="#019ba3"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">' +
-        '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/>' +
-      '</linearGradient>' +
-    '</defs>' +
-    '<rect width="800" height="280" fill="url(#bg)"/>' +
-    '<circle cx="670" cy="50" r="150" fill="#ffffff" opacity="0.05"/>' +
-    '<circle cx="110" cy="250" r="120" fill="#ffffff" opacity="0.04"/>' +
-    '<path d="M70 200 L140 155 L210 175 L290 110 L360 140 L440 75" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="440" cy="75" r="10" fill="#ffffff"/>' +
-    '<text x="70" y="95" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#ffffff">Share Market BD</text>' +
-    '<text x="70" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="2" fill="#ffffff">INVEST  •  EARN  •  GROW</text>' +
-  '</svg>'
-);
+/* =========================================================
+   ★★★ নতুন ব্যানার (স্ক্রিনশটের হুবহু ডিজাইন) ★★★
+   ========================================================= */
+const BANNER_SRC = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#001a4d"/>
+      <stop offset="0.5" stop-color="#002b80"/>
+      <stop offset="1" stop-color="#0044cc"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe066"/>
+      <stop offset="0.5" stop-color="#ffb300"/>
+      <stop offset="1" stop-color="#cc8800"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd700"/>
+      <stop offset="1" stop-color="#ffaa00"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffcc" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffcc" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="roundedRect">
+      <rect x="0" y="0" width="800" height="280" rx="20" ry="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background dengan rounded corners -->
+  <rect width="800" height="280" fill="url(#bgGrad)" rx="20" ry="20"/>
+
+  <!-- World map pattern (titik-titik) -->
+  <g opacity="0.15" fill="#ffffff">
+    <!-- Bagian benua Amerika (kiri) -->
+    <circle cx="120" cy="60" r="2"/><circle cx="125" cy="65" r="2"/><circle cx="130" cy="60" r="2"/>
+    <circle cx="115" cy="70" r="2"/><circle cx="120" cy="75" r="2"/><circle cx="125" cy="80" r="2"/>
+    <circle cx="135" cy="65" r="2"/><circle cx="140" cy="70" r="2"/><circle cx="145" cy="75" r="2"/>
+    <circle cx="110" cy="80" r="2"/><circle cx="115" cy="85" r="2"/><circle cx="120" cy="90" r="2"/>
+    <circle cx="130" cy="85" r="2"/><circle cx="135" cy="90" r="2"/><circle cx="140" cy="95" r="2"/>
+    <circle cx="150" cy="80" r="2"/><circle cx="155" cy="85" r="2"/>
+    <!-- Eropa/Afrika -->
+    <circle cx="380" cy="60" r="2"/><circle cx="385" cy="65" r="2"/><circle cx="390" cy="70" r="2"/>
+    <circle cx="395" cy="75" r="2"/><circle cx="400" cy="80" r="2"/><circle cx="405" cy="85" r="2"/>
+    <circle cx="410" cy="90" r="2"/><circle cx="415" cy="95" r="2"/><circle cx="420" cy="100" r="2"/>
+    <circle cx="375" cy="70" r="2"/><circle cx="380" cy="75" r="2"/><circle cx="385" cy="80" r="2"/>
+    <circle cx="390" cy="85" r="2"/><circle cx="395" cy="90" r="2"/><circle cx="400" cy="95" r="2"/>
+    <circle cx="425" cy="65" r="2"/><circle cx="430" cy="70" r="2"/><circle cx="435" cy="75" r="2"/>
+    <!-- Asia -->
+    <circle cx="550" cy="50" r="2"/><circle cx="555" cy="55" r="2"/><circle cx="560" cy="60" r="2"/>
+    <circle cx="565" cy="65" r="2"/><circle cx="570" cy="70" r="2"/><circle cx="575" cy="75" r="2"/>
+    <circle cx="580" cy="80" r="2"/><circle cx="585" cy="85" r="2"/><circle cx="590" cy="90" r="2"/>
+    <circle cx="545" cy="60" r="2"/><circle cx="550" cy="65" r="2"/><circle cx="555" cy="70" r="2"/>
+    <circle cx="560" cy="75" r="2"/><circle cx="565" cy="80" r="2"/><circle cx="570" cy="85" r="2"/>
+    <circle cx="595" cy="70" r="2"/><circle cx="600" cy="75" r="2"/><circle cx="605" cy="80" r="2"/>
+  </g>
+
+  <!-- Garis emas melengkung (swoosh) di kiri bawah -->
+  <path d="M 0 240 Q 150 280 400 280 Q 600 280 800 240" fill="none" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 0 240 Q 150 280 400 280 Q 600 280 800 240" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Bar chart (grafik batang) + panah naik -->
+  <g transform="translate(560, 120)">
+    <!-- Bars -->
+    <rect x="0" y="90" width="28" height="40" rx="4" fill="url(#goldGrad)" opacity="0.9"/>
+    <rect x="38" y="75" width="28" height="55" rx="4" fill="url(#goldGrad)" opacity="0.9"/>
+    <rect x="76" y="55" width="28" height="75" rx="4" fill="url(#goldGrad)" opacity="0.9"/>
+    <rect x="114" y="30" width="28" height="100" rx="4" fill="url(#goldGrad)" opacity="0.9"/>
+    <!-- Arrow -->
+    <path d="M -10 80 Q 50 -10 160 -50" fill="none" stroke="url(#arrowGrad)" stroke-width="8" stroke-linecap="round"/>
+    <polygon points="160,-50 140,-30 170,-20" fill="url(#arrowGrad)"/>
+    <!-- Glow effect di ujung panah -->
+    <circle cx="160" cy="-45" r="25" fill="url(#glow)" opacity="0.6"/>
+  </g>
+
+  <!-- Teks "Share Market BD" -->
+  <text x="60" y="110" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="bold" fill="#ffffff" letter-spacing="1">Share Market</text>
+  <text x="460" y="110" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="bold" fill="#ffdd00" letter-spacing="1">BD</text>
+
+  <!-- Teks "INVEST • EARN • GROW" -->
+  <text x="60" y="160" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#e0e0e0" letter-spacing="4">INVEST  •  EARN  •  GROW</text>
+
+  <!-- Garis dekoratif di bawah teks -->
+  <line x1="60" y1="175" x2="300" y2="175" stroke="#ffdd00" stroke-width="2" opacity="0.5"/>
+</svg>
+`);
 
 /* =========================================================
    4) SESSION & AUTH LOGIC
